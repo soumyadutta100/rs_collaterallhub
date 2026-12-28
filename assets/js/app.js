@@ -1,5 +1,5 @@
 'use strict';
-/* RS Collateral Hub front end. All data comes from api/*.php (JSON). Routes use plain hashes:
+/* Collateral Hub front end. All data comes from api/*.php (JSON). Routes use plain hashes:
    #home  #product-<slug>  #clients  #upload  #outreach */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,14 +25,14 @@ const F = (l, n, t = 'text', x = '') => `<label>${l}<input name="${n}" type="${t
 const SEL = (l, n, o) => `<label>${l}<select name="${n}">${o.map(([v,t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
 const FILE = (req = true) => F('File (PDF, PPT or PPTX)' + (req ? '' : ' (optional)'), 'file', 'file', 'accept=".pdf,.ppt,.pptx" ' + (req ? 'required' : ''));
 const FORM = (api, action, body, ok, extra = '') => `<form data-api="${api}" ${extra}>${H('action', action)}${body}<div class="acts" style="margin-top:20px"><button class="btn pri" type="submit">${ok}</button><button class="btn" type="button" data-close>Cancel</button></div></form>`;
-const modalForm = (title, html) => openM(`<p class="eyebrow">RS Collateral Hub</p><h3>${title}</h3>${html}`);
+const modalForm = (title, html) => openM(`<p class="eyebrow">Collateral Hub</p><h3>${title}</h3>${html}`);
 const ver = d => `<button class="pill v" data-hist="${d.document_id}" title="Version history">${esc(d.version)}</button>`;
 const acts = d => `<button class="btn sm" data-prev="${d.version_id}" data-t="${esc(d.title)}" data-x="${ext(d.original_name)}">Preview</button><button class="btn sm pri" data-dl="${d.version_id}">Download</button>`;
 
 /* ---- shared modals ---- */
 async function history(id) {
   const {document: d, versions} = await api('documents.php?id=' + id);
-  openM(`<div class="mh"><div><p class="eyebrow">RS Collateral Hub / Document repository</p><h1 style="font-size:44px">Version history</h1><p class="sub" style="font-size:18px;margin-bottom:18px">${esc(d.title)}</p></div><div><button class="btn" data-close>Close ×</button></div></div>
+  openM(`<div class="mh"><div><p class="eyebrow">Collateral Hub / Document repository</p><h1 style="font-size:44px">Version history</h1><p class="sub" style="font-size:18px;margin-bottom:18px">${esc(d.title)}</p></div><div><button class="btn" data-close>Close ×</button></div></div>
   <div class="panel"><div style="display:flex;justify-content:space-between"><b>Published versions</b><span class="mut">Newest first</span></div><div class="stack" style="margin-top:14px">` +
   versions.map(v => `<div class="row"><div class="grow"><span class="pill v" style="cursor:default">${esc(v.version)}</span> ${v.is_current ? '<b style="color:var(--blue)">Current</b>' : ''}<div>Uploaded <b>${fdate(v.uploaded_at)}</b> by <b>${esc(v.uploaded_by)}</b></div><div class="mut">${esc(v.note)}</div></div><div class="acts"><button class="btn sm" data-prev="${v.id}" data-t="${esc(d.title + ' ' + v.version)}" data-x="${ext(v.original_name)}">Preview</button><button class="btn sm ${v.is_current ? 'pri' : ''}" data-dl="${v.id}">Download</button></div></div>`).join('') +
   `</div></div>` + FORM('documents.php', 'upload_version', H('document_id', id) + FILE() + F('Version note', 'note', 'text', 'maxlength="500" placeholder="What changed?"'), 'Upload new version (becomes ' + bump(versions[0].version) + ')', `data-reopen="hist:${id}"`));
@@ -54,7 +54,7 @@ const grid = l => l.length ? l.map(p => `<div class="pc"><div class="top"><span 
   <div class="in"><div>${p.components} components</div><div class="l"><b class="mut" style="font-weight:500">Master brochure</b>${ver(p)}<a class="btn sm" style="margin-left:auto" href="#product-${p.slug}">Open →</a></div></div></div>`).join('') : '<p class="sub">No products match that search.</p>';
 const filtered = () => S.products.filter(p => p.name.toLowerCase().includes(S.q.toLowerCase()));
 
-const home = () => `<p class="eyebrow">RS Software / Sales enablement</p><h1>Product catalog</h1><p class="sub">Find the latest brochures and components for every RS Software product.</p>
+const home = () => `<p class="eyebrow">Sales enablement</p><h1>Product catalog</h1><p class="sub">Find the latest brochures and components for every product.</p>
   <div class="panel"><div class="row big"><span class="fi dark">PPTX</span><div class="grow"><h3 style="display:inline">Company Final PPT</h3> ${ver(S.ppt)}<div class="mut">${esc(S.ppt.original_name)}</div></div><div class="acts"><button class="btn pri" data-dl="${S.ppt.version_id}">Download PPT</button><button class="btn" data-updppt>Update PPT</button></div></div></div>
   <div class="sech"><h2>Products</h2><span class="pill" id="pcount">${filtered().length} products</span><a class="sp" href="#clients">Client Folders →</a></div><div class="grid" id="pgrid">${grid(filtered())}</div>`;
 

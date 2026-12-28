@@ -1,4 +1,4 @@
-/* RS Collateral Hub: colors follow the supplied designs (light theme). Edit tokens here. */
+/* Collateral Hub: colors follow the supplied designs (light theme). Edit tokens here. */
 :root{--bg:#fcfcfc;--ink:#0c2742;--mut:#566474;--blue:#1d6fbf;--tint:#e8f1fb;--panel:#f4f2f0;--card:#fff;--line:#e6e4e1;--foot:#0c2742;--foot2:#0a1f36;--warn:#fdf0cf;--warnt:#9a5b00;--ok:#e3f5e9;--okt:#1c6b3a;
 --p1:radial-gradient(circle at 30% 25%,#b79af0,#5a38b0 60%,#2a1a5c);--p2:radial-gradient(circle at 30% 25%,#6fd0f2,#1578b5 60%,#0a3a63);--p3:radial-gradient(circle at 30% 25%,#f6c26a,#c9801f 60%,#7a460c);--p4:radial-gradient(circle at 30% 25%,#6fd6a4,#1f8a5d 60%,#0d4a33);color-scheme:light}
 *{box-sizing:border-box}

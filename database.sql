@@ -1,6 +1,6 @@
--- RS Collateral Hub: schema + seed data. Import ONCE into a fresh MySQL 5.7+/8 or MariaDB 10.4+ server.
-CREATE DATABASE IF NOT EXISTS rs_collateral_hub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE rs_collateral_hub;
+-- Collateral Hub: schema + seed data. Import ONCE into a fresh MySQL 5.7+/8 or MariaDB 10.4+ server.
+CREATE DATABASE IF NOT EXISTS collateral_hub CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE collateral_hub;
 
 -- Every file-bearing item (master, component, subcomponent, PPT, client file) is a "document".
 CREATE TABLE documents (
@@ -104,20 +104,20 @@ CREATE TABLE outreach_logs (
 -- ---------------- SEED DATA ----------------
 INSERT INTO documents (id,kind,title) VALUES
 (1,'company_ppt','Company Final PPT'),
-(2,'master','RS IntelliEdge™ Master Brochure'),(3,'master','RS DigitalEdge™ Master Brochure'),
-(4,'master','RS Bill@Edge™ Master Brochure'),(5,'master','Payabbhi® Master Brochure'),
+(2,'master','InsightSuite Master Brochure'),(3,'master','EngageSuite Master Brochure'),
+(4,'master','BillingSuite Master Brochure'),(5,'master','PaymentSuite Master Brochure'),
 (6,'component','Fraud & Risk Analytics'),(7,'component','Real-Time Decisioning'),
 (8,'component','Digital Onboarding'),(9,'component','Omnichannel Engagement'),
 (10,'component','Bill Presentment'),(11,'component','Collections Automation'),
 (12,'component','Payment Orchestration'),(13,'component','Reconciliation Suite'),
-(14,'client_custom','HDFC Bank · Solution overview.pdf'),(15,'client_custom','Fraud & Risk Analytics · Visit recap.pdf'),
+(14,'client_custom','Northwind Bank · Solution overview.pdf'),(15,'client_custom','Fraud & Risk Analytics · Visit recap.pdf'),
 (16,'client_custom','Real-Time Decisioning · Client brief.pdf'),
 (17,'client_presentation','Payments modernization overview'),(18,'client_presentation','Risk analytics strategy'),
-(19,'client_custom','Axis Bank · Digital onboarding pitch.pdf');
+(19,'client_custom','Contoso Bank · Digital onboarding pitch.pdf');
 
 INSERT INTO products (id,slug,name,orb,sort_order,master_document_id) VALUES
-(1,'intelliedge','RS IntelliEdge™','p1',1,2),(2,'digitaledge','RS DigitalEdge™','p2',2,3),
-(3,'billedge','RS Bill@Edge™','p3',3,4),(4,'payabbhi','Payabbhi®','p4',4,5);
+(1,'insight','InsightSuite','p1',1,2),(2,'engage','EngageSuite','p2',2,3),
+(3,'billing','BillingSuite','p3',3,4),(4,'payments','PaymentSuite','p4',4,5);
 
 INSERT INTO components (product_id,document_id,name,category,page_format) VALUES
 (1,6,'Fraud & Risk Analytics','Analytics','2-Page'),(1,7,'Real-Time Decisioning','Decisioning','1-Page'),
@@ -134,19 +134,19 @@ INSERT INTO document_versions (document_id,version_major,version_minor,version_l
 SELECT id,2,0,'v2.0',CONCAT(REPLACE(REPLACE(REPLACE(title,' ','_'),'™',''),'®',''),'.pdf'),'Refreshed product messaging and screenshots.','Marketing team','2026-11-18 10:00:00'
 FROM documents WHERE kind='master' ORDER BY id;
 INSERT INTO document_versions (document_id,version_major,version_minor,version_label,original_name,note,uploaded_by,uploaded_at)
-SELECT id,2,1,'v2.1',CONCAT(REPLACE(REPLACE(REPLACE(title,' ','_'),'™',''),'®',''),'.pdf'),'Current published edition.','Soumya Dutta','2026-12-12 10:00:00'
+SELECT id,2,1,'v2.1',CONCAT(REPLACE(REPLACE(REPLACE(title,' ','_'),'™',''),'®',''),'.pdf'),'Current published edition.','Demo User','2026-12-12 10:00:00'
 FROM documents WHERE kind='master' ORDER BY id;
 INSERT INTO document_versions (document_id,version_major,version_minor,version_label,original_name,note,uploaded_by,uploaded_at) VALUES
-(1,4,1,'v4.1','RS_Company_Final_Deck_v4.1.pptx','Updated customer logos.','Marketing team','2026-10-20 10:00:00'),
-(1,4,2,'v4.2','RS_Company_Final_Deck_v4.2.pptx','Current published deck.','Soumya Dutta','2026-12-01 10:00:00'),
-(14,1,1,'v1.1','HDFC_Bank_Solution_overview.pdf','Custom client document.','Soumya Dutta','2026-12-12 11:00:00'),
-(15,1,1,'v1.1','Fraud_Risk_Analytics_Visit_recap.pdf','Custom client document.','Soumya Dutta','2026-11-28 11:00:00'),
-(16,1,1,'v1.1','Real-Time_Decisioning_Client_brief.pdf','Custom client document.','Soumya Dutta','2026-10-15 11:00:00'),
-(17,1,0,'v1.0','Payments_modernization_overview.pptx','Client presentation.','Soumya Dutta','2026-12-12 11:00:00'),
-(18,1,0,'v1.0','Risk_analytics_strategy.pptx','Client presentation.','Soumya Dutta','2026-11-24 11:00:00'),
-(19,1,0,'v1.0','Axis_Bank_Digital_onboarding_pitch.pdf','Custom client document.','Soumya Dutta','2026-12-05 11:00:00');
+(1,4,1,'v4.1','Company_Final_Deck_v4.1.pptx','Updated customer logos.','Marketing team','2026-10-20 10:00:00'),
+(1,4,2,'v4.2','Company_Final_Deck_v4.2.pptx','Current published deck.','Demo User','2026-12-01 10:00:00'),
+(14,1,1,'v1.1','Northwind_Bank_Solution_overview.pdf','Custom client document.','Demo User','2026-12-12 11:00:00'),
+(15,1,1,'v1.1','Fraud_Risk_Analytics_Visit_recap.pdf','Custom client document.','Demo User','2026-11-28 11:00:00'),
+(16,1,1,'v1.1','Real-Time_Decisioning_Client_brief.pdf','Custom client document.','Demo User','2026-10-15 11:00:00'),
+(17,1,0,'v1.0','Payments_modernization_overview.pptx','Client presentation.','Demo User','2026-12-12 11:00:00'),
+(18,1,0,'v1.0','Risk_analytics_strategy.pptx','Client presentation.','Demo User','2026-11-24 11:00:00'),
+(19,1,0,'v1.0','Contoso_Bank_Digital_onboarding_pitch.pdf','Custom client document.','Demo User','2026-12-05 11:00:00');
 
-INSERT INTO clients (id,name) VALUES (1,'HDFC Bank'),(2,'Axis Bank'),(3,'ICICI Lombard');
+INSERT INTO clients (id,name) VALUES (1,'Northwind Bank'),(2,'Contoso Bank'),(3,'Fabrikam Insurance');
 INSERT INTO client_visits (id,client_id,visit_date) VALUES
 (1,1,'2026-12-12'),(2,1,'2026-11-28'),(3,1,'2026-10-15'),(4,1,'2026-11-24'),(5,2,'2026-12-05'),(6,2,'2026-11-10'),(7,3,'2026-11-20');
 INSERT INTO client_visit_items (visit_id,item_type,document_id,status) VALUES
@@ -155,7 +155,7 @@ INSERT INTO client_visit_items (visit_id,item_type,document_id,status) VALUES
 -- rows 6 and 7 above are LINKS to catalog documents (no file duplication)
 
 INSERT INTO outreach_logs (person_name,client_id,product_id,component_id,visit_date,status,notes) VALUES
-('Soumya Dutta',1,1,1,'2026-12-12','Visited','Walked through the fraud analytics demo.'),
-('Ananya Roy',2,2,3,'2026-12-05','Follow-up','Sent the onboarding brochure.'),
-('Rahul Mehta',3,3,NULL,'2026-11-20','Planned','Intro call scheduled.'),
-('Soumya Dutta',1,1,2,'2026-10-15','Closed','Pilot agreed.');
+('Demo User',1,1,1,'2026-12-12','Visited','Walked through the fraud analytics demo.'),
+('Sample User A',2,2,3,'2026-12-05','Follow-up','Sent the onboarding brochure.'),
+('Sample User B',3,3,NULL,'2026-11-20','Planned','Intro call scheduled.'),
+('Demo User',1,1,2,'2026-10-15','Closed','Pilot agreed.');
